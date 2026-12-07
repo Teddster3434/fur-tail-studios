@@ -1,1 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Admin Portal | Wolf-Tail Studios</title>
+
+<style>
+:root {
+    --bg: #080808;
+    --panel: #141414;
+    --silver: #c5c5c5;
+    --muted: #858585;
+    --border: #333;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 20%, #242424 0%, #101010 45%, #050505 100%);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+header {
+    padding: 25px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292929;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--silver);
+}
+
+.brand p {
+    font-size: 9px;
+    color: #777;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.header-label {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    animation: appear 0.7s ease;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px #7773);
+}
+
+.logo h1 {
+    font-size: 21px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+    color: var(--silver);
+}
+
+.logo p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #777;
+    margin-top: 8px;
+}
+
+/* LOGIN PANEL */
+
+.login-box {
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid #393939;
+    border-radius: 13px;
+    padding: 38px;
+    box-shadow: 0 20px 70px #0009;
+}
+
+.step {
+    display: none;
+    animation: slideIn 0.35s ease;
+}
+
+.step.active {
+    display: block;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+label {
+    display: block;
+    color: #bbb;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    background: #090909;
+    border: 1px solid #414141;
+    color: white;
+    padding: 15px;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    margin-bottom: 19px;
+    transition: 0.25s;
+}
+
+input:focus {
+    border-color: #aaa;
+    box-shadow: 0 0 12px #aaa2;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #aaa;
+    background: linear-gradient(120deg, #e0e0e0, #999);
+    color: #080808;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #444;
+    margin-top: 12px;
+}
+
+.secondary-button:hover {
+    background: #252525;
+    color: white;
+}
+
+.message {
+    color: #c5c5c5;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 17px;
+    display: none;
+}
+
+.message.visible {
+    display: block;
+}
+
+.account-email {
+    color: var(--silver);
+    font-size: 12px;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.security-notice {
+    border: 1px solid #383838;
+    background: #101010;
+    padding: 13px;
+    border-radius: 6px;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.progress span {
+    height: 3px;
+    flex: 1;
+    background: #333;
+    border-radius: 5px;
+}
+
+.progress span.done {
+    background: #bbb;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 22px;
+    text-align: center;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 2;
+}
+
+footer span {
+    color: #999;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    header {
+        padding: 18px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .login-box {
+        padding: 26px;
+    }
+
+    .logo img {
+        width: 80px;
+        height: 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        <img src="../assets/wolf-emblem.png" alt="Wolf emblem">
+
+        <div>
+            <h2>WOLF-TAIL</h2>
+            <p>STUDIOS</p>
+        </div>
+    </div>
+
+    <div class="header-label">
+        SECURE ADMINISTRATION PORTAL
+    </div>
+
+</header>
+
+
+<main>
+
+<div class="login-container">
+
+    <div class="logo">
+        <img src="../assets/wolf-emblem.png" alt="Wolf-Tail Studios emblem">
+
+        <h1>WOLF-TAIL STUDIOS</h1>
+
+        <p>INDEPENDENT DEVELOPMENT. UNLIMITED IMAGINATION.</p>
+    </div>
+
+
+    <div class="login-box">
+
+        <div class="progress">
+            <span class="done" id="progress1"></span>
+            <span id="progress2"></span>
+            <span id="progress3"></span>
+        </div>
+
+
+        <!-- STEP 1: WELCOME -->
+
+        <section class="step active" id="welcome">
+
+            <h2>Welcome back.</h2>
+
+            <p class="description">
+                Sign in to access the Wolf-Tail Studios
+                administration environment.
+            </p>
+
+            <form onsubmit="continueLogin(event)">
+
+                <label for="username">EMAIL ADDRESS OR USERNAME</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your registered email or username"
+                    autocomplete="username"
+                    required
+                >
+
+                <button type="submit">
+                    CONTINUE →
+                </button>
+
+            </form>
+
+            <div class="message" id="welcomeMessage"></div>
+
+        </section>
+
+
+        <!-- STEP 2: ACTIVATION -->
+
+        <section class="step" id="activation">
+
+            <h2>Account activation.</h2>
+
+            <p class="description">
+                This account requires initial activation before
+                you can access the administration portal.
+            </p>
+
+            <div class="account-email" id="activationEmail"></div>
+
+            <div class="security-notice">
+                An authorised administrator must issue an
+                activation code and temporary password to
+                your registered email address.
+            </div>
+
+            <form onsubmit="continueActivation(event)">
+
+                <label for="activationCode">ACTIVATION CODE</label>
+
+                <input
+                    type="text"
+                    id="activationCode"
+                    placeholder="Enter your activation code"
+                    autocomplete="one-time-code"
+                    required
+                >
+
+                <label for="temporaryPassword">TEMPORARY PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="temporaryPassword"
+                    placeholder="Enter your temporary password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    VERIFY ACCOUNT →
+                </button>
+
+            </form>
+
+            <div class="message" id="activationMessage"></div>
+
+            <button class="secondary-button" onclick="showStep('welcome')">
+                BACK
+            </button>
+
+        </section>
+
+
+        <!-- STEP 3: CHANGE PASSWORD -->
+
+        <section class="step" id="newPassword">
+
+            <h2>Create your password.</h2>
+
+            <p class="description">
+                Your temporary password must be replaced
+                before your account can be activated.
+                Choose a strong, unique password.
+            </p>
+
+            <div class="security-notice">
+                Your new password should be unique to
+                Wolf-Tail Studios. Never share it with
+                another person.
+            </div>
+
+            <form onsubmit="completePasswordChange(event)">
+
+                <label for="password">NEW PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a new password"
+                    autocomplete="new-password"
+                    required
+                    minlength="12"
+                >
+
+                <label for="confirmPassword">CONFIRM NEW PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Enter your new password again"
+                    autocomplete="new-password"
+                    required
+                    minlength="12"
+                >
+
+                <button type="submit">
+                    SET NEW PASSWORD →
+                </button>
+
+            </form>
+
+            <div class="message" id="passwordMessage"></div>
+
+        </section>
+
+
+        <!-- STEP 4: SIGN IN -->
+
+        <section class="step" id="signIn">
+
+            <h2>Account ready.</h2>
+
+            <p class="description">
+                Your account setup demonstration is complete.
+                You can now proceed to the sign-in stage.
+            </p>
+
+            <div class="account-email" id="signInEmail"></div>
+
+            <form onsubmit="finishSignIn(event)">
+
+                <label for="loginPassword">PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    SIGN IN →
+                </button>
+
+            </form>
+
+            <div class="message" id="signInMessage"></div>
+
+        </section>
+
+
+        <!-- STEP 5: BACKEND NOTICE -->
+
+        <section class="step" id="backendNotice">
+
+            <h2>Authentication pending.</h2>
+
+            <p class="description">
+                The visual sign-in process has been completed,
+                but the Wolf-Tail Studios authentication
+                service has not yet been connected.
+            </p>
+
+            <div class="security-notice">
+                No password or activation code has been
+                verified or saved. Access to the
+                administration dashboard is not yet enabled.
+            </div>
+
+            <button class="secondary-button" onclick="showStep('welcome')">
+                RETURN TO WELCOME PAGE
+            </button>
+
+        </section>
+
+    </div>
+
+</div>
+
+</main>
+
+
+<footer>
+
+    <span>WOLF-TAIL STUDIOS</span><br>
+
+    INDEPENDENT DEVELOPMENT. UNLIMITED IMAGINATION.<br>
+
+    ADMINISTRATION PORTAL · VERSION 0.1
+
+</footer>
+
+
+<script>
+
+// DEMONSTRATION FRONT-END ONLY.
+// No credentials are verified or stored.
+// Connect a secure authentication backend before production use.
+
+let currentEmail = "";
+
+function showStep(step) {
+
+    document.querySelectorAll(".step").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(step).classList.add("active");
+
+    const progress = {
+        welcome: 1,
+        activation: 2,
+        newPassword: 3,
+        signIn: 3,
+        backendNotice: 3
+    };
+
+    const current = progress[step];
+
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("progress" + i)
+            .classList.toggle("done", i <= current);
+    }
+
+}
+
+
+// STEP 1
+
+function continueLogin(event) {
+
+    event.preventDefault();
+
+    currentEmail = document.getElementById("username").value.trim();
+
+    if (!currentEmail) return;
+
+    document.getElementById("activationEmail").textContent =
+        "ACCOUNT: " + currentEmail;
+
+    showStep("activation");
+
+}
+
+
+// STEP 2
+
+function continueActivation(event) {
+
+    event.preventDefault();
+
+    // Demonstration only.
+    // A real backend must verify the code and temporary password.
+
+    document.getElementById("activationMessage").textContent =
+        "Demonstration only: activation verification is not connected yet.";
+
+    document.getElementById("activationMessage").classList.add("visible");
+
+    // Do not proceed as if the account has genuinely been verified.
+}
+
+
+// STEP 3
+
+function completePasswordChange(event) {
+
+    event.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("passwordMessage");
+
+    if (password.length < 12) {
+        message.textContent = "Your password must contain at least 12 characters.";
+        message.classList.add("visible");
+        return;
+    }
+
+    if (password !== confirm) {
+        message.textContent = "Your passwords do not match.";
+        message.classList.add("visible");
+        return;
+    }
+
+    message.textContent =
+        "Demonstration only: password changes require the authentication service.";
+
+    message.classList.add("visible");
+}
+
+
+// STEP 4
+
+function finishSignIn(event) {
+
+    event.preventDefault();
+
+    document.getElementById("signInMessage").textContent =
+        "Sign-in cannot be completed until authentication is connected.";
+
+    document.getElementById("signInMessage").classList.add("visible");
+
+}
+
+</script>
+
+</body>
+</html>
