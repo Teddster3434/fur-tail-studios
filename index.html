@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Fur-Tail Studios | Independent Development</title>
-
-    <meta name="description" content="Fur-Tail Studios. Independent development. Unlimited imagination.">
+    <title>Wolf-Tail Studios</title>
 
     <style>
+
+        :root {
+            --black: #08090c;
+            --dark: #101217;
+            --silver: #c6cbd3;
+            --white: #f5f6f8;
+            --muted: #9299a5;
+            --line: #343943;
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
@@ -20,11 +27,16 @@
         }
 
         body {
-            background:
-                radial-gradient(ellipse at top, #202020 0%, #090909 45%, #000 100%);
-            color: #f2f2f2;
+            margin: 0;
+            color: var(--white);
             font-family: Arial, Helvetica, sans-serif;
-            overflow-x: hidden;
+            background-color: var(--black);
+
+            background-image:
+                radial-gradient(circle, #ffffff55 1px, transparent 1.5px),
+                radial-gradient(circle, #ffffff30 1px, transparent 1.5px);
+
+            background-size: 97px 97px, 151px 151px;
         }
 
         a {
@@ -32,554 +44,417 @@
             text-decoration: none;
         }
 
-        /* PARTICLE BACKGROUND */
-
-        #particles {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* MAIN CONTENT */
-
-        .page-content {
-            position: relative;
-            z-index: 1;
-        }
-
         /* NAVIGATION */
 
         header {
-            width: 100%;
-            padding: 25px 5%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 35px;
-            position: relative;
-            z-index: 5;
+            border-bottom: 1px solid #ffffff15;
+            background: #08090cee;
         }
 
-        .nav-side {
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            min-height: 95px;
+            padding: 15px 25px;
             display: flex;
-            gap: 30px;
             align-items: center;
+            justify-content: space-between;
+            gap: 25px;
         }
 
-        .nav-side a {
-            color: #c8c8c8;
+        nav a {
+            color: var(--silver);
             font-size: 13px;
             letter-spacing: 3px;
             transition: 0.3s;
         }
 
-        .nav-side a:hover {
+        nav a:hover {
             color: white;
-            text-shadow: 0 0 12px silver;
         }
 
-        .header-logo {
-            width: 105px;
-            height: 105px;
+        .nav-logo img {
+            width: 65px;
+            height: 65px;
             object-fit: contain;
-            filter: drop-shadow(0 0 12px #777);
+            filter: drop-shadow(0 0 12px #ffffff25);
         }
 
         /* HERO */
 
         .hero {
-            min-height: 75vh;
+            min-height: 760px;
+            padding: 80px 25px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 60px 20px;
+            background: radial-gradient(
+                ellipse at center,
+                #252a3560,
+                transparent 65%
+            );
         }
 
-        .hero h1 {
-            font-size: clamp(35px, 7vw, 75px);
-            letter-spacing: 8px;
-            text-transform: uppercase;
+        .hero-logo {
+            width: 270px;
+            max-width: 75%;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 35px #ffffff30);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(38px, 7vw, 85px);
+            font-weight: 800;
+            letter-spacing: 7px;
+
             background: linear-gradient(
                 180deg,
                 #ffffff,
-                #999999,
-                #eeeeee,
-                #555555
+                #c7cbd2,
+                #777e89
             );
+
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 20px;
         }
 
-        .hero p {
-            color: #bdbdbd;
+        .divider {
+            width: 320px;
+            max-width: 80%;
+            height: 1px;
+            margin: 30px auto;
+            background: linear-gradient(
+                to right,
+                transparent,
+                silver,
+                transparent
+            );
+        }
+
+        .tagline {
+            color: var(--silver);
+            font-size: 14px;
             letter-spacing: 4px;
-            font-size: clamp(12px, 2vw, 16px);
+            line-height: 2;
         }
 
-        .hero-divider {
-            width: 180px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, silver, transparent);
-            margin: 35px auto;
+        .hero-button {
+            margin-top: 45px;
+            padding: 16px 38px;
+            border: 1px solid #bfc5cf;
+            color: white;
+            font-size: 13px;
+            letter-spacing: 3px;
+            transition: 0.3s;
         }
 
-        /* SECTIONS */
+        .hero-button:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 30px #ffffff40;
+        }
+
+        /* CONTENT */
 
         section {
-            padding: 100px 10%;
-            text-align: center;
-            scroll-margin-top: 30px;
-        }
-
-        section h2 {
-            font-size: 32px;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-            color: #e5e5e5;
-        }
-
-        section p {
-            max-width: 750px;
+            max-width: 1100px;
             margin: auto;
-            line-height: 1.9;
-            color: #aaa;
-            font-size: 16px;
+            padding: 110px 30px;
         }
 
-        /* GAME CARDS */
+        .section-label {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 5px;
+        }
 
-        .games-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
+        h2 {
+            font-size: clamp(30px, 5vw, 55px);
+            letter-spacing: 4px;
+        }
+
+        .about-text {
+            max-width: 700px;
+            color: var(--silver);
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 25px;
             margin-top: 45px;
         }
 
-        .game-card {
-            width: 280px;
-            padding: 35px 25px;
-            background: linear-gradient(145deg, #171717, #080808);
-            border: 1px solid #383838;
+        .card {
+            min-height: 230px;
+            padding: 35px;
+            border: 1px solid var(--line);
+            background: linear-gradient(
+                145deg,
+                #171a21,
+                #0b0c10
+            );
             transition: 0.3s;
         }
 
-        .game-card:hover {
-            border-color: #aaa;
+        .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 0 25px #222;
+            border-color: #9299a5;
+            box-shadow: 0 15px 40px #000;
         }
 
-        .game-card h3 {
+        .card h3 {
             letter-spacing: 3px;
-            margin-bottom: 15px;
+            font-size: 21px;
         }
 
-        .game-card p {
-            font-size: 14px;
+        .card p {
+            color: var(--muted);
+            line-height: 1.8;
         }
 
         /* FOOTER */
 
         footer {
-            padding: 40px 20px;
-            text-align: center;
-            border-top: 1px solid #252525;
-            color: #777;
-            font-size: 12px;
-            letter-spacing: 2px;
+            border-top: 1px solid var(--line);
+            background: #08090c;
+            padding: 65px 30px 30px;
         }
 
-        /* FUR-GUARD FLOATING BADGE */
-
-        #furguard-badge {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            z-index: 9999;
-
+        .footer-content {
+            max-width: 1100px;
+            margin: auto;
             display: flex;
-            align-items: center;
-            gap: 12px;
-
-            padding: 12px 38px 12px 12px;
-
-            background: rgba(8, 8, 8, 0.94);
-            border: 1px solid #777;
-            border-radius: 8px;
-
-            box-shadow:
-                0 0 12px rgba(255,255,255,0.08),
-                0 5px 25px rgba(0,0,0,0.7);
-
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-
-            animation: badge-appear 0.8s ease;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
         }
 
-        #furguard-badge img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .furguard-text {
+        .footer-links {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 18px;
+            color: var(--silver);
         }
 
-        .furguard-title {
-            color: #eeeeee;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            white-space: nowrap;
+        .copyright {
+            margin-top: 55px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
         }
-
-        .furguard-subtitle {
-            color: #999;
-            font-size: 10px;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .furguard-close {
-            position: absolute;
-            top: 5px;
-            right: 8px;
-
-            background: transparent;
-            border: none;
-            color: #888;
-
-            font-size: 19px;
-            cursor: pointer;
-            line-height: 1;
-            padding: 2px 5px;
-
-            transition: 0.2s;
-        }
-
-        .furguard-close:hover {
-            color: white;
-            text-shadow: 0 0 8px white;
-        }
-
-        @keyframes badge-appear {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* MOBILE */
 
         @media (max-width: 650px) {
-            header {
-                gap: 12px;
-                padding: 20px 10px;
-            }
 
-            .nav-side {
+            nav {
                 gap: 12px;
             }
 
-            .nav-side a {
+            nav a {
                 font-size: 10px;
                 letter-spacing: 1px;
             }
 
-            .header-logo {
-                width: 65px;
-                height: 65px;
+            .nav-logo img {
+                width: 40px;
+                height: 40px;
             }
 
-            section {
-                padding: 75px 7%;
+            .cards {
+                grid-template-columns: 1fr;
             }
 
-            #furguard-badge {
-                bottom: 12px;
-                right: 12px;
-                padding: 9px 32px 9px 9px;
-                gap: 8px;
+            .hero {
+                min-height: 650px;
             }
 
-            #furguard-badge img {
-                width: 38px;
-                height: 38px;
-            }
-
-            .furguard-title {
-                font-size: 11px;
-            }
-
-            .furguard-subtitle {
-                font-size: 9px;
-            }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
     </style>
 </head>
 
 <body>
 
-    <canvas id="particles"></canvas>
+    <header>
+        <nav>
 
-    <div class="page-content">
+            <a href="index.html">HOME</a>
+            <a href="games.html">GAMES</a>
 
-        <!-- NAVIGATION -->
+            <a class="nav-logo" href="index.html">
+                <img src="assets/wolf-emblem.png"
+                     alt="Wolf-Tail Studios"
+                     onerror="this.src='assets/fur-guard-emblem.png'">
+            </a>
 
-        <header>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
 
-            <nav class="nav-side">
-                <a href="#home">HOME</a>
-                <a href="#games">GAMES</a>
-            </nav>
+        </nav>
+    </header>
 
-            <img
-                src="assets/wolf-emblem.png"
-                alt="Fur-Tail Studios"
-                class="header-logo"
-            >
+    <main>
 
-            <nav class="nav-side">
-                <a href="#about">ABOUT</a>
-                <a href="#contact">CONTACT</a>
-            </nav>
+        <div class="hero">
 
-        </header>
+            <img class="hero-logo"
+                 src="assets/wolf-emblem.png"
+                 alt="Wolf-Tail Studios emblem"
+                 onerror="this.src='assets/fur-guard-emblem.png'">
 
-        <!-- HERO -->
+            <h1>WOLF-TAIL STUDIOS</h1>
 
-        <main>
+            <div class="divider"></div>
 
-            <div class="hero" id="home">
+            <p class="tagline">
+                INDEPENDENT DEVELOPMENT.<br>
+                UNLIMITED IMAGINATION.
+            </p>
 
-                <h1>Fur-Tail Studios</h1>
-
-                <div class="hero-divider"></div>
-
-                <p>INDEPENDENT DEVELOPMENT. UNLIMITED IMAGINATION.</p>
-
-            </div>
-
-            <!-- GAMES -->
-
-            <section id="games">
-
-                <h2>Our Games</h2>
-
-                <p>
-                    Discover the worlds we create.
-                    Our games are built around imagination,
-                    creativity and unforgettable experiences.
-                </p>
-
-                <div class="games-container">
-
-                    <div class="game-card">
-                        <h3>COMING SOON</h3>
-                        <p>
-                            New adventures are currently in development.
-                            More information will be announced soon.
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- ABOUT -->
-
-            <section id="about">
-
-                <h2>About Us</h2>
-
-                <p>
-                    Fur-Tail Studios is an independent development studio
-                    focused on creating imaginative experiences,
-                    original worlds and memorable games.
-                    We believe creativity should have no limits.
-                </p>
-
-            </section>
-
-            <!-- CONTACT -->
-
-            <section id="contact">
-
-                <h2>Contact</h2>
-
-                <p>
-                    Interested in our projects or want to get in touch?
-                    More contact information will be available here soon.
-                </p>
-
-            </section>
-
-        </main>
-
-        <!-- FOOTER -->
-
-        <footer>
-            © 2026 FUR-TAIL STUDIOS. ALL RIGHTS RESERVED.
-        </footer>
-
-    </div>
-
-    <!-- FUR-GUARD PROTECTION BADGE -->
-
-    <div id="furguard-badge" role="region" aria-label="Fur-Guard branding">
-
-        <img
-            src="assets/fur-guard-emblem.png"
-            alt="Fur-Guard wolf emblem"
-        >
-
-        <div class="furguard-text">
-
-            <span class="furguard-title">
-                Protected by Fur-Guard
-            </span>
-
-            <span class="furguard-subtitle">
-                24h safety that never stops
-            </span>
+            <a class="hero-button" href="games.html">
+                EXPLORE OUR GAMES
+            </a>
 
         </div>
 
-        <button
-            class="furguard-close"
-            id="furguard-close"
-            aria-label="Close Fur-Guard badge"
-            title="Close badge"
-        >
-            &times;
-        </button>
+        <section id="about">
 
-    </div>
+            <p class="section-label">
+                01 / WHO WE ARE
+            </p>
 
-    <!-- JAVASCRIPT -->
+            <h2>BEYOND IMAGINATION.</h2>
+
+            <p class="about-text">
+                Wolf-Tail Studios is an independent development
+                studio dedicated to creating immersive worlds,
+                unforgettable experiences and stories that
+                bring imagination to life.
+            </p>
+
+            <p class="about-text">
+                We believe creativity should have no boundaries.
+                Every world begins with an idea, and every
+                adventure begins somewhere.
+            </p>
+
+        </section>
+
+        <section id="games">
+
+            <p class="section-label">
+                02 / OUR WORLDS
+            </p>
+
+            <h2>THE ADVENTURE BEGINS.</h2>
+
+            <div class="cards">
+
+                <a class="card" href="games.html">
+
+                    <h3>OUR GAMES</h3>
+
+                    <p>
+                        Discover the worlds, stories and
+                        experiences being developed by
+                        Wolf-Tail Studios.
+                    </p>
+
+                    <p>EXPLORE →</p>
+
+                </a>
+
+                <div class="card">
+
+                    <h3>THE FUTURE</h3>
+
+                    <p>
+                        New worlds are waiting to be discovered.
+                        Follow our journey as we continue
+                        developing new experiences.
+                    </p>
+
+                    <p>MORE TO COME</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="contact">
+
+            <p class="section-label">
+                03 / GET IN TOUCH
+            </p>
+
+            <h2>LET'S CONNECT.</h2>
+
+            <p class="about-text">
+                Have a question or want to know more
+                about Wolf-Tail Studios?
+            </p>
+
+            <a class="hero-button"
+               href="mailto:contact@wolftailstudios.com">
+                CONTACT US
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>WOLF-TAIL STUDIOS</h3>
+
+                <p style="color:#9299a5">
+                    Independent development.<br>
+                    Unlimited imagination.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="careers.html">Careers</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> Wolf-Tail Studios.
+            All rights reserved.
+        </div>
+
+    </footer>
+
+    <!-- AUTOMATIC COPYRIGHT YEAR -->
 
     <script>
-
-        /* FUR-GUARD BADGE DISMISSAL */
-
-        const badge = document.getElementById("furguard-badge");
-        const closeButton = document.getElementById("furguard-close");
-
-        try {
-            if (localStorage.getItem("furguardBadgeClosed") === "true") {
-                badge.style.display = "none";
-            }
-        } catch (error) {
-            // Badge remains available if browser storage is disabled.
-        }
-
-        closeButton.addEventListener("click", function () {
-
-            badge.style.display = "none";
-
-            try {
-                localStorage.setItem("furguardBadgeClosed", "true");
-            } catch (error) {
-                // Closing still works for this page view.
-            }
-
-        });
-
-        /* BACKGROUND PARTICLES */
-
-        const canvas = document.getElementById("particles");
-        const ctx = canvas.getContext("2d");
-
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            particles = [];
-
-            const amount = Math.min(
-                Math.floor(window.innerWidth / 12),
-                100
-            );
-
-            for (let i = 0; i < amount; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 1.5 + 0.3,
-                    speed: Math.random() * 0.3 + 0.1,
-                    opacity: Math.random() * 0.5 + 0.1
-                });
-            }
-        }
-
-        function animateParticles() {
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            for (const p of particles) {
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    p.x,
-                    p.y,
-                    p.size,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.fillStyle = `rgba(220,220,220,${p.opacity})`;
-                ctx.fill();
-
-                p.y -= p.speed;
-
-                if (p.y < 0) {
-                    p.y = canvas.height;
-                    p.x = Math.random() * canvas.width;
-                }
-
-            }
-
-            requestAnimationFrame(animateParticles);
-        }
-
-        resizeCanvas();
-        animateParticles();
-
-        window.addEventListener("resize", resizeCanvas);
-
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
     </script>
 
+    <!-- FUR-GUARD SECURITY GATE -->
+
+    <script src="js/fur-guard-gate.js"></script>
+
 </body>
+
 </html>
