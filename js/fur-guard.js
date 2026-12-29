@@ -1,9 +1,9 @@
 "use strict";
 
 /* =====================================================
-   FUR-GUARD V1.2
+   FUR-GUARD V2.0
    AUTOMATIC SECURITY ENGINE
-   FUR-TAIL STUDIOS
+   WOLF-TAIL STUDIOS
    ===================================================== */
 
 (() => {
@@ -18,7 +18,15 @@
         return;
     }
 
-    /* WOLF IMAGE FALLBACKS */
+    const STORAGE_KEY = "furGuardExpiry";
+
+    const VERIFICATION_DURATION =
+        30 * 24 * 60 * 60 * 1000;
+
+    const websiteRoot = new URL(
+        "./",
+        window.location.href
+    );
 
     const wolfImages = {
         silver: [
@@ -34,17 +42,24 @@
         ]
     };
 
+    /* WOLF IMAGE SYSTEM */
+
     function setWolf(state) {
         const candidates = wolfImages[state];
         let index = 0;
 
         function tryNextImage() {
             if (index >= candidates.length) {
+                wolf.onerror = null;
+
+                wolf.alt =
+                    "Fur-Guard " + state + " wolf emblem";
+
                 console.error(
-                    "Fur-Guard: No matching image found for " + state,
+                    "Fur-Guard: Wolf image unavailable.",
                     candidates
                 );
-                wolf.alt = "Fur-Guard " + state + " wolf emblem";
+
                 return;
             }
 
@@ -60,10 +75,15 @@
     function setStatus(text, colour) {
         statusText.textContent = text;
         statusLight.style.background = colour;
-        statusLight.style.boxShadow = "0 0 12px " + colour;
+        statusLight.style.boxShadow =
+            "0 0 12px " + colour;
     }
 
-    function showPanel(title, description, showLoading = false) {
+    function showPanel(
+        title,
+        description,
+        showLoading = false
+    ) {
         panel.replaceChildren();
 
         const heading = document.createElement("h2");
@@ -76,11 +96,14 @@
 
         if (showLoading) {
             const loading = document.createElement("div");
+
             loading.className = "loading";
             loading.setAttribute("aria-hidden", "true");
 
             for (let i = 0; i < 3; i++) {
-                loading.appendChild(document.createElement("span"));
+                loading.appendChild(
+                    document.createElement("span")
+                );
             }
 
             panel.appendChild(loading);
@@ -88,27 +111,28 @@
     }
 
     function delay(milliseconds) {
-        return new Promise(resolve => setTimeout(resolve, milliseconds));
+        return new Promise(resolve => {
+            setTimeout(resolve, milliseconds);
+        });
     }
 
     /* RANDOMCORE */
 
     function testRandomCore() {
         if (!window.crypto?.getRandomValues) {
-            throw new Error("Secure random generation unavailable.");
+            throw new Error(
+                "Secure random generation unavailable."
+            );
         }
 
         const values = new Uint32Array(4);
-        window.crypto.getRandomValues(values);
+
+        crypto.getRandomValues(values);
 
         return values.length === 4;
     }
 
-    /*
-       The computer generates a random maths problem,
-       solves it internally, and checks its own result.
-       The visitor is never asked to answer.
-    */
+    /* AUTOMATIC COMPUTER MATHEMATICS */
 
     function testComputerMaths() {
         const values = new Uint32Array(2);
@@ -118,12 +142,18 @@
         const first = (values[0] % 1000) + 1;
         const second = (values[1] % 1000) + 1;
 
-        const problem = `${first} + ${second}`;
         const computerAnswer = first + second;
         const expectedAnswer = first + second;
 
-        console.log("RandomCore challenge:", problem);
-        console.log("Computer answer:", computerAnswer);
+        console.log(
+            "RandomCore challenge:",
+            first + " + " + second
+        );
+
+        console.log(
+            "Computer answer:",
+            computerAnswer
+        );
 
         return computerAnswer === expectedAnswer;
     }
@@ -136,24 +166,27 @@
         }
 
         const data = new TextEncoder().encode(
-            "FUR-GUARD-V1-SECURITY-CHECK"
+            "FUR-GUARD-V2-SECURITY-CHECK"
         );
 
-        const hash = await crypto.subtle.digest("SHA-256", data);
+        const hash = await crypto.subtle.digest(
+            "SHA-256",
+            data
+        );
 
         return hash.byteLength === 32;
     }
 
-    /* SESSION STORAGE */
+    /* LOCAL STORAGE */
 
-    function testSessionStorage() {
+    function testLocalStorage() {
         const key = "furGuardSystemTest";
 
-        sessionStorage.setItem(key, "working");
+        localStorage.setItem(key, "working");
 
-        const result = sessionStorage.getItem(key);
+        const result = localStorage.getItem(key);
 
-        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
 
         return result === "working";
     }
@@ -168,7 +201,7 @@
         );
     }
 
-    /* SECURITY CHECKS */
+    /* AUTOMATIC SECURITY CHECKS */
 
     async function runChecks() {
         const checks = [];
@@ -178,7 +211,7 @@
             ["RandomCore", testRandomCore],
             ["Computer Maths", testComputerMaths],
             ["SHA-256", testSHA256],
-            ["Session Storage", testSessionStorage],
+            ["Local Storage", testLocalStorage],
             ["Browser Capabilities", testBrowser]
         ];
 
@@ -206,9 +239,53 @@
         return checks;
     }
 
-    /* VERIFICATION PASSED */
+    /* RETURN VISITOR TO ORIGINAL PAGE */
+
+    function getReturnPage() {
+        const requestedPage = new URLSearchParams(
+            window.location.search
+        ).get("return");
+
+        if (!requestedPage) {
+            return websiteRoot.href;
+        }
+
+        try {
+            const destination = new URL(
+                requestedPage,
+                websiteRoot
+            );
+
+            if (
+                destination.origin === websiteRoot.origin &&
+                destination.pathname.startsWith(
+                    websiteRoot.pathname
+                ) &&
+                !destination.pathname.endsWith(
+                    "/fur-guard.html"
+                ) &&
+                !destination.pathname.endsWith(
+                    "/fur-guard-amber.html"
+                )
+            ) {
+                return destination.href;
+            }
+
+        } catch (error) {
+            console.error("Invalid return page:", error);
+        }
+
+        return websiteRoot.href;
+    }
+
+    /* SILVER — VERIFICATION PASSED */
 
     function verificationPassed() {
+        localStorage.setItem(
+            STORAGE_KEY,
+            String(Date.now() + VERIFICATION_DURATION)
+        );
+
         setWolf("silver");
 
         setStatus(
@@ -218,21 +295,16 @@
 
         showPanel(
             "All checks completed.",
-            "Fur-Guard has completed its automatic browser checks. Welcome to Fur-Tail Studios.",
+            "Fur-Guard has completed its automatic browser checks. Welcome to Wolf-Tail Studios.",
             true
         );
 
-        sessionStorage.setItem(
-            "furGuardVerified",
-            "true"
-        );
-
         setTimeout(() => {
-            window.location.replace("index.html");
+            window.location.replace(getReturnPage());
         }, 2200);
     }
 
-    /* ADDITIONAL CHECKS */
+    /* AMBER — ADDITIONAL CHECKS */
 
     async function additionalChecks() {
         setWolf("amber");
@@ -253,7 +325,7 @@
         return runChecks();
     }
 
-    /* FAILED CHECKS */
+    /* RED — VERIFICATION FAILED */
 
     function verificationFailed(results) {
         setWolf("red");
@@ -276,18 +348,16 @@
         );
 
         const retry = document.createElement("button");
-        retry.textContent = "RETRY CHECKS";
 
+        retry.textContent = "RETRY CHECKS";
         retry.addEventListener("click", initialise);
 
         panel.appendChild(retry);
     }
 
-    /* INITIALISATION */
+    /* INITIALISE FUR-GUARD */
 
     async function initialise() {
-        sessionStorage.removeItem("furGuardVerified");
-
         setWolf("silver");
 
         setStatus(
@@ -306,14 +376,18 @@
 
             console.table(results);
 
-            let failed = results.some(check => !check.passed);
+            let failed = results.some(
+                check => !check.passed
+            );
 
             if (failed) {
                 results = await additionalChecks();
 
                 console.table(results);
 
-                failed = results.some(check => !check.passed);
+                failed = results.some(
+                    check => !check.passed
+                );
             }
 
             if (failed) {
@@ -324,7 +398,10 @@
             verificationPassed();
 
         } catch (error) {
-            console.error("Fur-Guard system error:", error);
+            console.error(
+                "Fur-Guard system error:",
+                error
+            );
 
             setWolf("red");
 
@@ -339,8 +416,8 @@
             );
 
             const retry = document.createElement("button");
-            retry.textContent = "RETRY";
 
+            retry.textContent = "RETRY";
             retry.addEventListener("click", initialise);
 
             panel.appendChild(retry);
